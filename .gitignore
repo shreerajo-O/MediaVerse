@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables and API Keys
+.env
+.env.*
+!.env.example
+*.local
+
+# Production Build Outputs
+dist/
+dist-ssr/
+build/
+
+# Vite/IDE cache
+.vite/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+
+# Backend
+__pycache__/
+*.pyc
+.venv/
+venv/
+
