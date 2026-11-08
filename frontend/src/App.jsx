@@ -1,7 +1,8 @@
-import React from "react";
+import React, {useState} from "react";
 import Navbar from './components/Navbar';
 import Hero from "./components/HeroPage";
 import MediaCard from "./components/MediaCard";
+import AddMediaPage from "./components/AddMediaPage";
 
 const SAMPLE_MEDIA = [
   {
@@ -43,36 +44,138 @@ const SAMPLE_MEDIA = [
 ];
 
 function App() {
+  const [currentView, setCurrentView] = useState('catalogue');
   return(
   <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
-    <Navbar/>
-    <Hero/>
+    <Navbar onAddMediaClick={() => setCurrentView('add_media')}/>
+    {currentView === 'catalogue' ? (
+      <>
+      <Hero/>
       {/* Catalogue Grid */}
       <main className="max-w-7xl mx-auto px-6 pb-20">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold tracking-tight text-white">
-            Your Catalogue
-          </h2>
-          <span className="text-xs text-neutral-400">
-            {SAMPLE_MEDIA.lenght} items
-          </span>
-        </div>
-      
-      {/* Responsive Grid: 2 columns on mobile, 4 on desktop */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-        {SAMPLE_MEDIA.map((item) => (
-          <MediaCard 
-            key={item.id}
-            title={item.title}
-            type={item.type}
-            year={item.year}
-            rating={item.rating}
-            genre={item.genre}
-            posterURL={item.posterURL} />
-        ))}
-      </div>
+        {/* ================= 1. RECENTLY ADDED (ALL MEDIA) ================= */}
+        <section className="mb-14">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight text-white">
+                Recently Added
+              </h2>
+              <p className="text-xs text-neutral-400">
+                Latest additions across movies, shows, and books
+              </p>
+            </div>
+            <span className="text-xs text-neutral-400">
+              {SAMPLE_MEDIA.length} items
+            </span>
+          </div>
+
+          {/* Cards for all recent media */}
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-6">
+            {SAMPLE_MEDIA.map((item) => (
+              <MediaCard 
+                key={item.id}
+                title={item.title}
+                type={item.type}
+                year={item.year}
+                rating={item.rating}
+                genre={item.genre}
+                posterURL={item.posterURL} 
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* ================= 2. MOVIES SHELF ================= */}
+        <section className="mb-14">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-bold tracking-tight text-white">
+              Movies
+            </h2>
+            <span className="text-xs text-neutral-400">
+              {SAMPLE_MEDIA.filter((item) => item.type.includes('Movie')).length} items
+            </span>
+          </div>
+
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-6">
+            {SAMPLE_MEDIA
+              .filter((item) => item.type.includes('Movie'))
+              .map((item) => (
+                <MediaCard 
+                  key={item.id}
+                  title={item.title}
+                  type={item.type}
+                  year={item.year}
+                  rating={item.rating}
+                  genre={item.genre}
+                  posterURL={item.posterURL} 
+                />
+              ))}
+          </div>
+        </section>
+
+        {/* ================= 3. TV SHOWS SHELF ================= */}
+        <section className="mb-14">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-bold tracking-tight text-white">
+              TV Shows
+            </h2>
+            <span className="text-xs text-neutral-400">
+              {SAMPLE_MEDIA.filter((item) => item.type.includes('Show')).length} items
+            </span>
+          </div>
+
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-6">
+            {SAMPLE_MEDIA
+              .filter((item) => item.type.includes('Show'))
+              .map((item) => (
+                <MediaCard 
+                  key={item.id}
+                  title={item.title}
+                  type={item.type}
+                  year={item.year}
+                  rating={item.rating}
+                  genre={item.genre}
+                  posterURL={item.posterURL} 
+                />
+              ))}
+          </div>
+        </section>
+
+        {/* ================= 4. BOOKS SHELF ================= */}
+        <section className="mb-14">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-xl font-bold tracking-tight text-white">
+              Books
+            </h2>
+            <span className="text-xs text-neutral-400">
+              {SAMPLE_MEDIA.filter((item) => item.type.includes('Book')).length} items
+            </span>
+          </div>
+
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-6">
+            {SAMPLE_MEDIA
+              .filter((item) => item.type.includes('Book'))
+              .map((item) => (
+                <MediaCard 
+                  key={item.id}
+                  title={item.title}
+                  type={item.type}
+                  year={item.year}
+                  rating={item.rating}
+                  genre={item.genre}
+                  posterURL={item.posterURL} 
+                />
+              ))}
+          </div>
+        </section>
+
       </main>
-  </div>
+      </>
+    ) : (
+      <AddMediaPage onBackToCatalogue={() => 
+        setCurrentView('catalogue')} />
+    )}
+      </div>
   );
 }
 export default App;
