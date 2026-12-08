@@ -1,7 +1,7 @@
 import React from "react";
-function MediaCard({ title, type, year, rating, genre, posterURL }) {
+function MediaCard({ title, type, year, rating, genre, posterURL, onClick }) {
     return (
-        <div className="group cursor-pointer flex flex-col">
+        <div onClick={onClick} className="group cursor-pointer flex flex-col">
             {/* Poster Container with smooth hover zoom */}
             <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-neutral-900 border border-white/10 mb-3 transition-transform duration-300 group-hover:scale-[1.02]">
                 <img
@@ -29,7 +29,7 @@ function MediaCard({ title, type, year, rating, genre, posterURL }) {
                 <span>•</span>
                 <span className="truncate">{genre}</span>
             </div>
-        </div>
+            </div>
     );
 }
 export default MediaCard;

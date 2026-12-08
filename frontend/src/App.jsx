@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from "./components/HeroPage";
 import MediaCard from "./components/MediaCard";
 import AddMediaPage from "./components/AddMediaPage";
+import MediaDetailModal from "./components/MediaDetailModal";
 
 const SAMPLE_MEDIA = [
   {
@@ -44,6 +45,7 @@ const SAMPLE_MEDIA = [
 ];
 
 function App() {
+  const [selectedMedia, setSelectedMedia] = useState(null);
   const [currentView, setCurrentView] = useState('catalogue');
   return(
   <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black">
@@ -80,6 +82,7 @@ function App() {
                 rating={item.rating}
                 genre={item.genre}
                 posterURL={item.posterURL} 
+                onClick={() => setSelectedMedia(item)}
               />
             ))}
           </div>
@@ -108,6 +111,7 @@ function App() {
                   rating={item.rating}
                   genre={item.genre}
                   posterURL={item.posterURL} 
+                  onClick={() => setSelectedMedia(item)}
                 />
               ))}
           </div>
@@ -136,6 +140,7 @@ function App() {
                   rating={item.rating}
                   genre={item.genre}
                   posterURL={item.posterURL} 
+                  onClick={() => setSelectedMedia(item)}
                 />
               ))}
           </div>
@@ -164,6 +169,7 @@ function App() {
                   rating={item.rating}
                   genre={item.genre}
                   posterURL={item.posterURL} 
+                  onClick={() => setSelectedMedia(item)}
                 />
               ))}
           </div>
@@ -175,6 +181,11 @@ function App() {
       <AddMediaPage onBackToCatalogue={() => 
         setCurrentView('catalogue')} />
     )}
+    {/* Expandable Detail Modal */}
+    <MediaDetailModal 
+      media={selectedMedia} 
+      onClose={() => setSelectedMedia(null)} 
+    />
       </div>
   );
 }

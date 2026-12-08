@@ -9,10 +9,10 @@ function Navbar({ onAddMediaClick }) {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-26 bg-gradient-to-b from-black-950 via-black-900/80 to-transparent backdrop-blur-xl"
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black via-black-900/80 to-transparent backdrop-blur-xl"
       style={{
-        WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent 100%)',
-        maskImage: 'linear-gradient(to bottom, black 30%, transparent 100%)'
+        WebkitMaskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)',
+        maskImage: 'linear-gradient(to bottom, black 40%, transparent 100%)'
       }} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -28,7 +28,7 @@ function Navbar({ onAddMediaClick }) {
         </div>
 
         {/* Desktop Category Pills: visible only on medium+ screens (md:flex) */}
-        <nav className="hidden md:flex items-center gap-1 bg-neutral-900/80 border border-white/10 p-1 rounded-full">
+        <nav className="backdrop-blur-full hidden md:flex items-center gap-1 bg-neutral-900/50 border border-white/10 p-1 rounded-full">
           {categories.map((cat) => (
             <button
               key={cat}
